@@ -1,124 +1,98 @@
 {
-    "FrontEndTechnologies": 
-        [
-            {
-                "id": "1",
-                "name": "HTML",
-                "description": "Hypertext Markup Language",
-                "image": "https://upload.wikimedia.org/wikipedia/commons/6/61/HTML5_logo_and_wordmark.svg"
-            },
-            {
-                "id": "2",
-                "name": "CSS",
-                "description": "Cascade Sheet Style",
-                "image": "https://upload.wikimedia.org/wikipedia/commons/d/d5/CSS3_logo_and_wordmark.svg"
-            },
-            {
-                "id": "3",
-                "name": "JavaScript",
-                "description": "FrontEnd programming language",
-                "image": "https://upload.wikimedia.org/wikipedia/commons/6/6a/JavaScript-logo.png"
-            },
-            {
-                "id": "4",
-                "name": "React",
-                "description": "Frontend Framework",
-                "image": "https://upload.wikimedia.org/wikipedia/commons/a/a7/React-icon.svg"
-            },
-            {
-                "id": "5",
-                "name": "Tailwind CSS",
-                "description": "Styling Framework",
-                "image": "https://upload.wikimedia.org/wikipedia/commons/d/d5/Tailwind_CSS_Logo.svg"
-            },
-            {
-                "id": "6",
-                "name": "TypeScript",
-                "description": "FrontEnd type assurance programming language",
-                "image": "https://upload.wikimedia.org/wikipedia/commons/4/4c/Typescript_logo_2020.svg"
-            }
-        ],
-
-
-
-    "BackendTechnologies": 
-        [
-            {
-                "id": "1",
-                "name": "React Router",
-                "description": "React-router library for React",
-                "image": "https://www.svgrepo.com/show/354262/react-router.svg"
-            },
-            {
-                "id": "2",
-                "name": "PostgreSQL",
-                "description": "Open Source Database",
-                "image": "https://upload.wikimedia.org/wikipedia/commons/2/29/Postgresql_elephant.svg"
-            },
-            {
-                "id": "3",
-                "name": "Docker",
-                "description": "Deployment of web server",
-                "image": "https://img.icons8.com/?size=100&id=cdYUlRaag9G9&format=png&color=000000"
-            },
-            {
-                "id": "4",
-                "name": "APIs",
-                "description": "REST",
-                "image": "https://www.svgrepo.com/show/459153/api.svg"
-            },
-            {
-                "id": "5",
-                "name": "AWS",
-                "description": "Amazon Web Services",
-                "image": "https://upload.wikimedia.org/wikipedia/commons/9/93/Amazon_Web_Services_Logo.svg"
-            },
-            {
-                "id": "6",
-                "name": "Node.js",
-                "description": "Hypertext Markup Language",
-                "image": "https://img.icons8.com/?size=100&id=hsPbhkOH4FMe&format=png&color=000000"
-            }
-        ],
-
-    "ManagmentTechnologies":[
+    "AnalysisTechnologies": [
         {
-                "id": "1",
-                "name": "Git",
-                "description": "Hypertext Markup Language",
-                "image": "https://img.icons8.com/?size=100&id=20906&format=png&color=000000"
+            "id": "1",
+            "name": "Python",
+            "description": "Main language for data cleaning, analysis and modeling",
+            "image": "https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/python/python-original.svg"
         },
         {
-                "id": "2",
-                "name": "Github",
-                "description": "Hypertext Markup Language",
-                "image": "https://upload.wikimedia.org/wikipedia/commons/9/91/Octicons-mark-github.svg"
+            "id": "2",
+            "name": "pandas",
+            "description": "Data wrangling and panel construction",
+            "image": "https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/pandas/pandas-original.svg"
         },
         {
-                "id": "3",
-                "name": "Microsoft Teams",
-                "description": "Hypertext Markup Language",
-                "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/c9/Microsoft_Office_Teams_%282018%E2%80%93present%29.svg/2203px-Microsoft_Office_Teams_%282018%E2%80%93present%29.svg.png"
+            "id": "3",
+            "name": "NumPy",
+            "description": "Numerical computing",
+            "image": "https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/numpy/numpy-original.svg"
         },
         {
-
-                "id": "4",
-                "name": "Zoom",
-                "description": "Hypertext Markup Language",
-                "image": "https://upload.wikimedia.org/wikipedia/commons/7/7b/Zoom_Communications_Logo.svg"
+            "id": "4",
+            "name": "scikit-learn",
+            "description": "Logistic regression, Random Forest, cross-validation",
+            "image": "https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/scikitlearn/scikitlearn-original.svg"
         },
         {
-                "id": "5",
-                "name": "Slack",
-                "description": "Hypertext Markup Language",
-                "image": "https://www.svgrepo.com/show/452102/slack.svg"
+            "id": "5",
+            "name": "matplotlib",
+            "description": "Charts and model evaluation plots",
+            "image": "https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/matplotlib/matplotlib-original.svg"
+        }
+    ],
+    "DataTechnologies": [
+        {
+            "id": "1",
+            "name": "SQL / PostgreSQL",
+            "description": "Relational databases and queries",
+            "image": "https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/postgresql/postgresql-original.svg"
         },
         {
-                "id": "6",
-                "name": "Figma",
-                "description": "Hypertext Markup Language",
-                "image": "https://upload.wikimedia.org/wikipedia/commons/3/33/Figma-logo.svg"
+            "id": "4",
+            "name": "MySQL",
+            "description": "Relational databases and queries",
+            "image": "https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/mysql/mysql-original.svg"
+        },
+        {
+            "id": "2",
+            "name": "Power BI",
+            "description": "Dashboards and business reporting",
+            "image": "https://img.icons8.com/color/96/power-bi.png"
+        },
+        {
+            "id": "3",
+            "name": "Excel",
+            "description": "Pivot tables, Power Query and formulas",
+            "image": "https://img.icons8.com/color/96/microsoft-excel-2019--v1.png"
+        }
+    ],
+    "DevTechnologies": [
+        {
+            "id": "1",
+            "name": "React",
+            "description": "Interfaces to publish analyses",
+            "image": "https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/react/react-original.svg"
+        },
+        {
+            "id": "2",
+            "name": "TypeScript",
+            "description": "Typed JavaScript",
+            "image": "https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/typescript/typescript-original.svg"
+        },
+        {
+            "id": "3",
+            "name": "Git",
+            "description": "Version control",
+            "image": "https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/git/git-original.svg"
+        },
+        {
+            "id": "4",
+            "name": "GitHub",
+            "description": "Code hosting and collaboration",
+            "image": "https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/github/github-original.svg"
+        },
+        {
+            "id": "5",
+            "name": "Docker",
+            "description": "Reproducible environments",
+            "image": "https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/docker/docker-original.svg"
+        },
+        {
+            "id": "6",
+            "name": "AWS",
+            "description": "Amazon Web Services",
+            "image": "https://upload.wikimedia.org/wikipedia/commons/9/93/Amazon_Web_Services_Logo.svg"
         }
     ]
-
 }

@@ -14,9 +14,11 @@ interface Project {
 
 interface ProjectsProps {
   projects: Project[];
+  /** Shorter cards for a secondary section: wide image, tighter padding. */
+  compact?: boolean;
 }
 
-const BigGallery: React.FC<ProjectsProps> = ({ projects }) => {
+const BigGallery: React.FC<ProjectsProps> = ({ projects, compact = false }) => {
   const { lang, t } = useLanguage();
 
   if (!projects || !Array.isArray(projects)) {
@@ -24,7 +26,7 @@ const BigGallery: React.FC<ProjectsProps> = ({ projects }) => {
   }
 
   return (
-    <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
+    <div className={`grid grid-cols-1 sm:grid-cols-2 ${projects.length > 2 ? "lg:grid-cols-3" : ""} ${compact ? "gap-4" : "gap-6"}`}>
       {projects.map((project, index) => (
         <Reveal key={project.id} delay={index * 90} className="h-full">
           <a
@@ -37,7 +39,11 @@ const BigGallery: React.FC<ProjectsProps> = ({ projects }) => {
               Project art is mixed-media clipart on transparent backgrounds, so
               it needs a light plate to stay legible against the dark card.
             */}
-            <div className="relative flex aspect-square items-center justify-center overflow-hidden bg-gradient-to-br from-[#F5F3F9] to-[#E4E0EC]">
+            <div
+              className={`relative flex items-center justify-center overflow-hidden bg-gradient-to-br from-[#F5F3F9] to-[#E4E0EC] ${
+                compact ? "aspect-[16/9]" : "aspect-square"
+              }`}
+            >
               <img
                 src={project.image}
                 alt={project.name}
@@ -48,9 +54,9 @@ const BigGallery: React.FC<ProjectsProps> = ({ projects }) => {
               <span className="pointer-events-none absolute inset-y-0 -left-1/4 w-1/3 bg-white/50 opacity-0 blur-md group-hover:animate-sheen group-hover:opacity-100" />
             </div>
 
-            <div className="flex flex-1 flex-col gap-3 p-5">
+            <div className={`flex flex-1 flex-col ${compact ? "gap-2 p-4" : "gap-3 p-5"}`}>
               <div className="flex items-start justify-between gap-3">
-                <h3 className="font-display text-lg font-semibold leading-snug text-chalk transition-colors duration-500 group-hover:text-brand-soft">
+                <h3 className={`font-display font-semibold leading-snug ${compact ? "text-base" : "text-lg"} text-chalk transition-colors duration-500 group-hover:text-brand-soft`}>
                   {project.name}
                 </h3>
                 <svg

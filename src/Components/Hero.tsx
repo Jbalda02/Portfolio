@@ -1,3 +1,5 @@
+import { Download } from "./icons";
+import { CV_URL } from "../data/site";
 import { useLanguage } from "../i18n/context";
 
 function Hero() {
@@ -47,7 +49,9 @@ function Hero() {
             {taglineWords.map((word, index) => (
               <span
                 key={index}
-                className="inline-block animate-fade-up text-gradient-brand"
+                // The right padding gives the italic overhang room inside the
+                // gradient's clip box; without it the last letter is cut off.
+                className="inline-block animate-fade-up pr-[0.12em] text-gradient-brand"
                 style={{ animationDelay: `${820 + index * 170}ms` }}
               >
                 {word}
@@ -76,16 +80,18 @@ function Hero() {
             <span className="absolute inset-0 -z-0 bg-gradient-to-r from-brand via-brand-soft to-spark opacity-0 transition-opacity duration-700 group-hover:opacity-100" />
           </a>
           <a
-            href="#contact"
-            className="w-full rounded-full border border-edge-bright px-7 py-3 text-sm font-semibold text-chalk transition-colors duration-500 hover:border-brand hover:text-brand-soft sm:w-auto"
+            href={CV_URL}
+            download
+            className="inline-flex w-full items-center justify-center gap-2 rounded-full border border-edge-bright px-7 py-3 text-sm font-semibold text-chalk transition-colors duration-500 hover:border-brand hover:text-brand-soft sm:w-auto"
           >
-            {t.hero.getInTouch}
+            <Download />
+            {t.hero.downloadCv}
           </a>
         </div>
       </div>
 
       <a
-        href="#stack"
+        href="#projects"
         aria-label={t.hero.scrollHint}
         className="absolute bottom-8 left-1/2 z-10 -translate-x-1/2 text-dusk transition-colors hover:text-brand-soft"
       >
