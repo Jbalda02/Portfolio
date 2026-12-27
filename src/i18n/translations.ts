@@ -93,8 +93,24 @@ export const en = {
     eyebrow: "Other projects",
     title: "Before data",
     intro:
-      "Earlier work in web development and data structures. It's why I can take an analysis all the way to a tool people actually use.",
+      "Before data I built web applications. It's why I can take an analysis all the way to a tool people actually use.",
     empty: "No projects available",
+    featuredTag: "Full-stack web app",
+    nene: {
+      title: "Nene Cakes",
+      summary:
+        "Online store for a fictional artisan bakery in Guayaquil. A React and TypeScript front end on Firebase, with a live catalogue, user accounts, a cart that follows you across devices and a complete checkout flow.",
+      features: [
+        "Catalogue served from Cloud Firestore, grouped by category, with filters and loading states.",
+        "Sign-in with email and password or with Google.",
+        "Cart stored in the user's Firestore document, so it survives logging out and syncs across devices.",
+        "Checkout with delivery details, payment-method instructions and Ecuadorian phone validation.",
+      ],
+      demoNote: "Demo project: the brand and products are fictional and no real payments are processed.",
+      ctaSite: "Visit the site",
+      imgAlt: "Nene Cakes home page: a dessert hero with links to the menu and custom orders",
+    },
+    alsoTitle: "Also",
   },
   about: {
     title: "About me",
@@ -422,8 +438,24 @@ export const es: Translation = {
     eyebrow: "Otros proyectos",
     title: "Antes de los datos",
     intro:
-      "Trabajos anteriores de desarrollo web y estructuras de datos. Por eso puedo llevar un análisis hasta una herramienta que la gente realmente usa.",
+      "Antes de los datos construí aplicaciones web. Por eso puedo llevar un análisis hasta una herramienta que la gente realmente usa.",
     empty: "No hay proyectos disponibles",
+    featuredTag: "Aplicación web full-stack",
+    nene: {
+      title: "Nene Cakes",
+      summary:
+        "Tienda en línea de una repostería artesanal ficticia de Guayaquil. Un front end en React y TypeScript sobre Firebase, con catálogo dinámico, cuentas de usuario, un carrito que te sigue entre dispositivos y un flujo de compra completo.",
+      features: [
+        "Catálogo servido desde Cloud Firestore, agrupado por categoría, con filtros y estados de carga.",
+        "Inicio de sesión con correo y contraseña o con Google.",
+        "Carrito guardado en el documento del usuario en Firestore: sobrevive al cierre de sesión y se sincroniza entre dispositivos.",
+        "Checkout con datos de entrega, instrucciones por método de pago y validación de teléfonos ecuatorianos.",
+      ],
+      demoNote: "Proyecto demostrativo: la marca y los productos son ficticios y no se procesan pagos reales.",
+      ctaSite: "Ver el sitio",
+      imgAlt: "Página de inicio de Nene Cakes: portada de postres con enlaces al menú y a pedidos a medida",
+    },
+    alsoTitle: "También",
   },
   about: {
     title: "Sobre mí",

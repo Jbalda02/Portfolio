@@ -5,24 +5,17 @@ import FeaturedProjects from "../Components/FeaturedProjects";
 import PreSection from "../Components/PreSection";
 import TextSection from "../Components/TextSection";
 import SmallGallery from "../Components/SmallGallery";
-import BigGallery from "../Components/BigGallery";
+import OtherProjects from "../Components/OtherProjects";
 import Reveal from "../Components/Reveal";
 import { useLanguage } from "../i18n/context";
 // Vite resolves JSON imports natively; the old `assert { type: 'json' }`
 // syntax is deprecated and breaks on newer toolchains.
 import data from "../jsons/Technologies.json";
-import projectData from "../jsons/projects.json";
 //Images Imports
 import contactBanner from "../assets/Images/ksr-banner-5.jpg";
 import aboutmeImg from "../assets/Icons/Portafolio.jpg";
-import todoListImg from "../assets/Images/toDoList.png";
 
 const contactImg = "https://cdn-icons-png.flaticon.com/512/493/493808.png";
-
-// Local screenshots override the JSON's image field; Oracle of Bacon uses its remote one.
-const projectImages: Record<string, string> = {
-  "2": todoListImg,
-};
 
 function Home() {
   const location = useLocation();
@@ -72,31 +65,7 @@ function Home() {
         />
       </section>
 
-      <section id="other-projects" className="relative px-4 py-20 sm:px-6 sm:py-28 lg:px-8">
-        <div className="mx-auto max-w-6xl">
-          <Reveal>
-            <p className="mb-3 text-xs font-semibold uppercase tracking-[0.22em] text-brand">
-              {t.projects.eyebrow}
-            </p>
-            <h2 className="max-w-2xl font-display text-2xl font-bold tracking-tight text-chalk sm:text-3xl">
-              {t.projects.title}
-            </h2>
-            <p className="mb-10 mt-4 max-w-2xl text-sm leading-relaxed text-mist sm:text-base">
-              {t.projects.intro}
-            </p>
-          </Reveal>
-
-          {/* Kept narrower than the main projects so they read as secondary. */}
-          <div className="max-w-4xl">
-            <BigGallery
-              compact
-              projects={projectData.projects.map((p) =>
-                projectImages[p.id] ? { ...p, image: projectImages[p.id] } : p,
-              )}
-            />
-          </div>
-        </div>
-      </section>
+      <OtherProjects />
 
       <PreSection ImageToLoad={contactBanner} strength={45} />
 
