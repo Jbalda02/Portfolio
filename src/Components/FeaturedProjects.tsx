@@ -1,7 +1,6 @@
 import { Link } from "react-router-dom";
 import Reveal from "./Reveal";
 import ProjectFeature from "./ProjectFeature";
-import PipelineDiagram from "./PipelineDiagram";
 import { ArrowRight, ArrowUpRight, GitHubMark } from "./icons";
 import { buttonPrimary, buttonSecondary } from "./ui";
 import { useLanguage } from "../i18n/context";
@@ -90,10 +89,9 @@ function FeaturedProjects() {
             index={2}
             reversed
             tag={db.tag}
-            badge={db.status}
             title={db.title}
             summary={db.summary}
-            tools={["Python", "PostgreSQL", "SQL", "Docker", "pytest", "Power BI"]}
+            tools={["Python", "PostgreSQL", "SQL", "Docker", "Power BI", "DAX"]}
             actions={
               <>
                 <Link to="/dashboard-bancos" className={buttonPrimary}>
@@ -107,15 +105,26 @@ function FeaturedProjects() {
               </>
             }
             visual={
-              <div className="rounded-2xl border border-edge-bright bg-ink-800/80 p-4 shadow-[0_30px_80px_-30px_rgba(139,92,246,.45)] sm:p-5">
-                <PipelineDiagram />
-              </div>
+              <Link
+                to="/dashboard-bancos"
+                tabIndex={-1}
+                className="group block overflow-hidden rounded-2xl border border-edge-bright bg-[#EEF2F6] shadow-[0_30px_80px_-30px_rgba(139,92,246,.55)] transition-transform duration-700 hover:-translate-y-1"
+              >
+                <img
+                  src={dashboard.pages[0].image}
+                  alt={db.imgAlt}
+                  loading="lazy"
+                  width={1600}
+                  height={900}
+                  className="aspect-video w-full object-cover transition-transform duration-1000 group-hover:scale-[1.03]"
+                />
+              </Link>
             }
             stats={[
               { value: formatNumber(dashboard.kpis.banks, lang), label: db.kpiBanks },
-              { value: formatNumber(dashboard.kpis.files, lang), label: db.kpiFiles },
               { value: `${formatNumber(dashboard.kpis.balances / 1e6, lang, 1)} M`, label: db.kpiBalances },
               { value: formatNumber(dashboard.kpis.recalculated, lang), label: db.kpiRecalculated },
+              { value: formatNumber(dashboard.kpis.tests, lang), label: db.kpiTests },
             ]}
           />
         </div>

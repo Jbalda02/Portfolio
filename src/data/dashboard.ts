@@ -1,27 +1,35 @@
 /*
- * Figures from the bank-risk dashboard project, copied from its documentation:
- *   dashboard-interdebancos/docs/fuentes.md, ingesta.md, modelo.md, calidad.md
- * The repository will be published on GitHub; update the URL if its name changes.
+ * Figures from the bank-risk dashboard project, copied from its README and docs:
+ *   dashboard-interdebancos/README.md, docs/calidad.md, docs/dashboard.md
+ * Screenshots are the four pages of docs/img/dashboard_bancos_ec.pdf (Power BI export).
  */
 
+import resumen from "../assets/Images/bancos/resumen.webp";
+import calidad from "../assets/Images/bancos/calidad.webp";
+import rentabilidad from "../assets/Images/bancos/rentabilidad.webp";
+import comparador from "../assets/Images/bancos/comparador.webp";
+
 export const DASHBOARD_REPO_URL = "https://github.com/Jbalda02/dashboard-interdebancos";
+export const DASHBOARD_PDF_URL = `${DASHBOARD_REPO_URL}/blob/main/docs/img/dashboard_bancos_ec.pdf`;
 
 export const kpis = {
-  banks: 24,
+  banks: 23,
   files: 145,
   balances: 4233909,
   recalculated: 24858,
+  tests: 89,
+  views: 10,
+  pages: 4,
 };
 
-/** Project phases, in order. `done` ones are in the repository today. */
-export type PhaseStatus = "done" | "next" | "planned";
-export const phases: { key: "sources" | "ingest" | "model" | "quality" | "views" | "powerbi"; status: PhaseStatus }[] = [
-  { key: "sources", status: "done" },
-  { key: "ingest", status: "done" },
-  { key: "model", status: "done" },
-  { key: "quality", status: "done" },
-  { key: "views", status: "next" },
-  { key: "powerbi", status: "planned" },
-];
+/** Dashboard pages, in report order. Keys match `dashboardStudy.dashboard.pages`. */
+export const pages = [
+  { key: "resumen", image: resumen },
+  { key: "calidad", image: calidad },
+  { key: "rentabilidad", image: rentabilidad },
+  { key: "comparador", image: comparador },
+] as const;
 
-export const STACK = ["Python", "PostgreSQL 18", "SQL", "Docker", "pytest", "openpyxl", "psycopg", "Power BI"];
+export type PageKey = (typeof pages)[number]["key"];
+
+export const STACK = ["Python", "pandas", "PostgreSQL 18", "SQL", "Docker", "Power BI", "DAX", "pytest"];

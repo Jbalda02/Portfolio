@@ -33,8 +33,6 @@ export const en = {
     back: "Back to portfolio",
     roleLabel: "My role",
     toolsLabel: "Tools",
-    statusLabel: "Status",
-    inProgress: "In progress",
     next: "Want to talk about this project?",
     nextCta: "Get in touch",
     otherProject: "Next project",
@@ -61,15 +59,15 @@ export const en = {
   },
   dashboardFeature: {
     tag: "Personal project · 2026",
-    title: "Risk-alert dashboard for Ecuador's private banks",
+    title: "Risk dashboard for Ecuador's private banks",
     summary:
-      "A data pipeline that downloads the Superintendency of Banks' monthly reports, validates them and organises them into a PostgreSQL star schema, as the base for a Power BI dashboard with CAMELS-style alerts for every bank.",
-    status: "4 of 6 phases complete",
-    kpiBanks: "private banks",
+      "An end-to-end pipeline on the Superintendency of Banks' public reports: Python downloads them, PostgreSQL models and validates them, and a four-page Power BI dashboard tracks delinquency, coverage, liquidity, solvency and profitability for every bank, with alerts where loan quality is getting worse.",
+    kpiBanks: "private banks, 2018–2026",
     kpiBalances: "account balances modelled",
     kpiRecalculated: "official ratios recalculated, 0 mismatches",
-    kpiFiles: "official files, hash-verified",
+    kpiTests: "automated tests",
     ctaCase: "Read the case study",
+    imgAlt: "Power BI dashboard, system summary page: six indicator cards, the delinquency trend since 2017 and each bank's share of the loan book",
   },
   pipeline: {
     source: "SB portal",
@@ -79,8 +77,6 @@ export const en = {
     quality: "Quality checks",
     views: "SQL views",
     powerbi: "Power BI",
-    done: "done",
-    pending: "to do",
   },
   stack: {
     eyebrow: "Toolkit",
@@ -114,7 +110,7 @@ export const en = {
   },
   about: {
     title: "About me",
-    text: "I'm a Computer Science Engineer from Universidad Espíritu Santo (UEES, class of 2026) focused on data analysis and risk management. I work with public data from Ecuador's financial system: my thesis predicts, a year ahead, which savings and credit cooperatives are at risk of liquidation, and I'm now building a PostgreSQL pipeline and a risk-alert dashboard for the private banks. During my internship at UEES I built Power BI reports and managed SQL queries for the Vice-Rectorate, and my web development background lets me take an analysis all the way to a tool anyone can use. I'm looking for opportunities as a data analyst.",
+    text: "I'm a Computer Science Engineer from Universidad Espíritu Santo (UEES, class of 2026) focused on data analysis and risk management. I work with public data from Ecuador's financial system: my thesis predicts, a year ahead, which savings and credit cooperatives are at risk of liquidation, and I built a PostgreSQL pipeline and a Power BI dashboard that tracks the risk of the private banks. During my internship at UEES I built Power BI reports and managed SQL queries for the Vice-Rectorate, and my web development background lets me take an analysis all the way to a tool anyone can use. I'm looking for opportunities as a data analyst.",
   },
   contactSection: {
     title: "Contact",
@@ -272,22 +268,78 @@ export const en = {
     },
   },
   dashboardStudy: {
-    docTitle: "Risk alerts for Ecuador's private banks — Jose Fernando Balda",
+    docTitle: "Risk dashboard for Ecuador's private banks — Jose Fernando Balda",
     eyebrow: "Personal project · 2026",
-    title: "Risk alerts for Ecuador's private banks",
+    title: "Risk dashboard for Ecuador's private banks",
     subtitle:
-      "A reproducible data pipeline on the Superintendency of Banks' public reports, built as the base for a Power BI dashboard that tracks every bank's financial health month by month.",
-    roleValue: "Sole author: data engineering, modeling and analysis",
-    statusValue: "Phases 0–3 complete: sources, ingestion, data model and quality. Next: SQL views and the Power BI dashboard.",
-    kpiBanks: "private banks (23 active)",
-    kpiFiles: "official files, verified by SHA-256",
+      "A reproducible data pipeline on the Superintendency of Banks' public reports, from download to a four-page Power BI dashboard that follows the health of the 23 private banks month by month, from January 2018 to November 2026.",
+    ctaPdf: "See the full dashboard (PDF)",
+    roleValue: "Sole author: data engineering, SQL modelling, analysis and the Power BI dashboard",
+    kpiBanks: "private banks",
     kpiBalances: "account balances in the model",
     kpiRecalculated: "official ratios recalculated with 0 mismatches",
+    kpiTests: "automated tests (pytest)",
     goal: {
       title: "The goal",
       paragraphs: [
         "Every month the Superintendency of Banks (SB) publishes the financial statements of Ecuador's private banks, but as Excel files whose format changes over the years, with no simple way to follow one bank over time or compare it with its peers.",
-        "This project builds the base for a Power BI dashboard that follows CAMELS-style indicators (capital, asset quality, efficiency, profitability and liquidity) bank by bank and month by month, and raises alerts when a bank crosses a regulatory threshold, such as the 9% minimum capital adequacy, or drifts away from banks of its size.",
+        "I built the whole chain: a pipeline that downloads and validates the data, a PostgreSQL model that recalculates every indicator with the regulator's official formulas, and a Power BI dashboard that compares each bank with its size group and the system, and flags the segments where loan quality is getting worse.",
+      ],
+    },
+    dashboard: {
+      title: "The dashboard",
+      lead: "Four pages, each chart titled with the question it answers. Data as of November 2026.",
+      pages: {
+        resumen: {
+          tab: "Summary",
+          title: "System summary",
+          text: "Six headline indicators with their change over a year, the system's delinquency since 2017, who holds the loan book and how concentrated it is (HHI).",
+        },
+        calidad: {
+          tab: "Loan quality",
+          title: "Loan quality",
+          text: "Delinquency by bank size, by segment and by bank, and an alert table for the segments whose delinquency rose three months in a row.",
+        },
+        rentabilidad: {
+          tab: "Profitability",
+          title: "Profitability and solvency",
+          text: "The ROE ranking, system ROE and ROA on separate charts (their scales differ), each bank's solvency against the 9% requirement and the banks that keep reaching the top 3.",
+        },
+        comparador: {
+          tab: "Comparator",
+          title: "Bank comparator",
+          text: "Pick a bank and an indicator and see it against its size group and the whole system. One bank at a time, so the blue line always means the same thing.",
+        },
+      },
+      design:
+        "Design rules: one Y axis per chart, never a dual axis, at most three coloured series plus grey for the system, and no total rows in tables of ratios (a column of percentages doesn't add up).",
+      imgAlt: "Power BI dashboard page:",
+      zoom: "Open full size",
+    },
+    findings: {
+      title: "What the data shows",
+      lead: "Five findings, with data as of November 2026.",
+      items: [
+        {
+          value: "1.3–1.9×",
+          text: "Small banks' delinquency compared with the large banks', at every year-end since 2018 (November 2026: 4.14% vs 2.98%). Mid-sized banks stayed below the large ones every time.",
+        },
+        {
+          value: "62.0% → 65.3%",
+          text: "The four largest banks' share of the loan book since December 2018. Concentration is rising: the HHI went from 1,328 to 1,397 for loans and from 1,377 to 1,514 for deposits. Guayaquil gained the most, +3.5 points.",
+        },
+        {
+          value: "2.98%",
+          text: "System delinquency, 0.22 points lower than a year earlier. It peaked at 4.07% in September 2020 and bottomed at 2.14% in December 2021. The cause of the peak isn't verified in this project, so I don't attribute one.",
+        },
+        {
+          value: "80 of 119",
+          text: "Months in which Citibank was among the three banks with the highest ROE. A bank with little equity distorts the ranking: Amibank's ROE reached −5,762% before its liquidation in 2025.",
+        },
+        {
+          value: "8 banks",
+          text: "With at least one segment whose delinquency rose three months in a row (11 alerts). Only Austro's total delinquency did (4.21%), driven by consumer loans. Without the size of the portfolio, a segment ranking misleads: Solidario's 100% mortgage delinquency is a $39 portfolio.",
+        },
       ],
     },
     sources: {
@@ -295,51 +347,42 @@ export const en = {
       items: [
         "Monthly financial bulletin: one ZIP per month since 2017, with file names that change several times over the period.",
         "Monthly series per bank: the whole history since 2003, harmonised to the current chart of accounts. The only downloadable source with capital adequacy.",
-        "Regulatory capital report: behind a CAPTCHA, so it is registered by hand, with its hash.",
+        "Regulatory capital report: behind a CAPTCHA, so it is downloaded by hand and registered with its hash.",
         "Technical Note 8: the official formulas for every indicator, with their account codes.",
       ],
       ingest:
-        "The portal's file list isn't in its HTML: a SharePoint plugin loads it with JavaScript. The ingestion script replays those same requests, downloads each file atomically, records its SHA-256 in a manifest and never downloads again what hasn't changed.",
+        "The portal's file list isn't in its HTML: a SharePoint plugin loads it with JavaScript. The ingestion script replays those same requests, downloads each file without modifying it, records its SHA-256 in a manifest and never downloads again what hasn't changed.",
     },
     architecture: {
       title: "Architecture",
-      lead: "PostgreSQL 18 in Docker, with Python only as the orchestrator. Every value can be traced back to the file, sheet, row and column it came from.",
+      lead: "PostgreSQL 18 in Docker, with Python only as the orchestrator: staging, a star schema, a quality schema and 10 analytical views that Power BI reads through a read-only user.",
       decisions: [
         "Wide to long: the Excel files have one column per month (287 of them); in long format they can be filtered and aggregated by date in SQL.",
         "The whole transformation runs in a single transaction: either the model is rebuilt completely, or nothing changes.",
-        "Bank and indicator name mappings are data (CSV), not code: if the SB renames something, one row changes.",
-        "Automated tests with pytest and SQL: ingestion against a simulated portal, model constraints, and the transformation on synthetic data.",
+        "A group's ratio is always the sum of numerators over the sum of denominators, with Technical Note 8's formulas, never an average of ratios.",
+        "The Power BI model and its DAX measures are built by script and saved as a PBIP project, so the report lives in git like the rest of the code.",
       ],
     },
     quality: {
-      title: "Data quality",
-      lead: "More than 20 rules and controls are recorded in their own schema, each with the decision taken. The most telling findings:",
+      title: "How I checked the numbers",
+      lead: "Every figure in the dashboard can be traced back to the regulator's files, and was checked from the raw balances up to the final report:",
       findings: [
         "All 24,858 official ratios, recalculated from the balances with Technical Note 8's formulas, match the published values. That validates the formulas, the 281 accounts and the unit conversion at once.",
-        "The sum of the banks matches the system total to the cent in 177,816 of 177,972 cases. I traced the 156 differences: corrections banks sent after the bulletin was published.",
+        "The sum of the banks matches the system total to the cent in 177,816 of 177,972 account-months. The differences fall in 11 months with SB restatements, all explained.",
+        "Each quality rule has its decision recorded in the database: 9 are resolved by removing the value and 13 by keeping it, none by imputing. For example, 8,667 indicators the SB publishes as 0% when there is no portfolio to measure were removed: left in, Citibank would top a “lowest microcredit delinquency” ranking without lending a dollar.",
         "I found an error in the official April 2025 bulletin: in the liquidity row, values are shifted one column from Amibank onwards. The per-bank series has the right ones.",
-        "The SB publishes 0% delinquency for loan types a bank doesn't offer. Left in, Citibank would top a “lowest microcredit delinquency” ranking without lending a dollar. 8,667 such zeros were removed.",
-        "A group's ratio isn't the average of its banks' ratios: it is the sum of numerators over the sum of denominators, with each month's composition.",
+        "A script runs 18 DAX queries against the Power BI model and compares them with the SQL views: all 18 match. For example, the combined delinquency of Pichincha and Produbanco is 3.23%; a simple average would wrongly give 3.14%.",
+        "89 automated tests (pytest) on synthetic data, inside transactions that roll back, so they never touch the real database.",
       ],
-    },
-    roadmap: {
-      title: "Roadmap",
-      phases: {
-        sources: { title: "Phase 0 · Sources", text: "What the SB publishes, how it is downloaded and what changes between periods." },
-        ingest: { title: "Phase 1 · Ingestion", text: "Automated download with a manifest and hashes." },
-        model: { title: "Phase 2 · Data model", text: "PostgreSQL in Docker: staging and a star schema." },
-        quality: { title: "Phase 3 · Transformation & quality", text: "Rules, controls and validation against the official indicators." },
-        views: { title: "Phase 4 · SQL views", text: "CAMELS-style indicators per bank and per size group, ready for the dashboard." },
-        powerbi: { title: "Phase 5 · Power BI dashboard", text: "Traffic-light alerts per bank, trends over time and comparison with peers." },
-      },
-      status: { done: "Done", next: "Next", planned: "Planned" },
     },
     limits: {
       title: "Limitations",
       bullets: [
-        "Capital adequacy can't be recalculated from the balance sheet: it needs risk-weighted assets, which the SB doesn't publish by account.",
-        "A few differences with official publications have no verifiable explanation; they are recorded with their values instead of being forced to match.",
-        "The regulatory capital report is downloaded by hand because of its CAPTCHA.",
+        "Solvency can't be computed by size group: it needs regulatory capital and risk-weighted assets, which aren't in the series. It is shown per bank and for the system.",
+        "ROE and ROA by group aren't computed: the SB builds them with each month's composition, and they couldn't be reproduced in 21–22 months per group.",
+        "A few differences with the bulletins remain unexplained; they are recorded with their values instead of being forced to match.",
+        "The alerts depend on a business rule I set: three consecutive rises of at least 0.01 points.",
+        "Each run rebuilds everything (about 6 minutes), and the dashboard runs locally against PostgreSQL; it isn't published to the Power BI service.",
       ],
     },
   },
@@ -378,8 +421,6 @@ export const es: Translation = {
     back: "Volver al portafolio",
     roleLabel: "Mi rol",
     toolsLabel: "Herramientas",
-    statusLabel: "Estado",
-    inProgress: "En desarrollo",
     next: "¿Quieres conversar sobre este proyecto?",
     nextCta: "Contáctame",
     otherProject: "Siguiente proyecto",
@@ -406,15 +447,15 @@ export const es: Translation = {
   },
   dashboardFeature: {
     tag: "Proyecto personal · 2026",
-    title: "Dashboard de alertas de riesgo para los bancos privados del Ecuador",
+    title: "Dashboard de riesgo de la banca privada del Ecuador",
     summary:
-      "Un pipeline de datos que descarga automáticamente los boletines de la Superintendencia de Bancos, los valida y los organiza en un modelo en estrella en PostgreSQL, como base de un tablero en Power BI con alertas por indicadores tipo CAMELS para cada banco.",
-    status: "4 de 6 fases completas",
-    kpiBanks: "bancos privados",
+      "Un pipeline de punta a punta sobre los reportes públicos de la Superintendencia de Bancos: Python los descarga, PostgreSQL los modela y valida, y un dashboard de cuatro páginas en Power BI sigue la morosidad, cobertura, liquidez, solvencia y rentabilidad de cada banco, con alertas donde la cartera se deteriora.",
+    kpiBanks: "bancos privados, 2018–2026",
     kpiBalances: "saldos contables modelados",
     kpiRecalculated: "indicadores oficiales recalculados, 0 diferencias",
-    kpiFiles: "archivos oficiales verificados por hash",
+    kpiTests: "pruebas automatizadas",
     ctaCase: "Leer el caso de estudio",
+    imgAlt: "Dashboard en Power BI, página de resumen del sistema: seis tarjetas de indicadores, la evolución de la morosidad desde 2017 y la cuota de cartera de cada banco",
   },
   pipeline: {
     source: "Portal SB",
@@ -424,8 +465,6 @@ export const es: Translation = {
     quality: "Controles de calidad",
     views: "Vistas SQL",
     powerbi: "Power BI",
-    done: "listo",
-    pending: "pendiente",
   },
   stack: {
     eyebrow: "Herramientas",
@@ -459,7 +498,7 @@ export const es: Translation = {
   },
   about: {
     title: "Sobre mí",
-    text: "Soy Ingeniero en Ciencias de la Computación por la Universidad Espíritu Santo (UEES, promoción 2026) y me enfoco en el análisis de datos y la gestión de riesgo. Trabajo con datos públicos del sistema financiero ecuatoriano: en mi tesis predigo, con un año de anticipación, qué cooperativas de ahorro y crédito están en riesgo de liquidación, y ahora construyo un pipeline en PostgreSQL y un dashboard de alertas de riesgo para los bancos privados. En mi pasantía en la UEES elaboré reportes en Power BI y gestioné consultas SQL para el Vicerrectorado, y mi experiencia en desarrollo web me permite llevar un análisis hasta una herramienta que cualquiera puede usar. Busco oportunidades como analista de datos.",
+    text: "Soy Ingeniero en Ciencias de la Computación por la Universidad Espíritu Santo (UEES, promoción 2026) y me enfoco en el análisis de datos y la gestión de riesgo. Trabajo con datos públicos del sistema financiero ecuatoriano: en mi tesis predigo, con un año de anticipación, qué cooperativas de ahorro y crédito están en riesgo de liquidación, y construí un pipeline en PostgreSQL y un dashboard en Power BI que sigue el riesgo de los bancos privados. En mi pasantía en la UEES elaboré reportes en Power BI y gestioné consultas SQL para el Vicerrectorado, y mi experiencia en desarrollo web me permite llevar un análisis hasta una herramienta que cualquiera puede usar. Busco oportunidades como analista de datos.",
   },
   contactSection: {
     title: "Contacto",
@@ -617,22 +656,78 @@ export const es: Translation = {
     },
   },
   dashboardStudy: {
-    docTitle: "Alertas de riesgo para los bancos privados del Ecuador — Jose Fernando Balda",
+    docTitle: "Dashboard de riesgo de la banca privada del Ecuador — Jose Fernando Balda",
     eyebrow: "Proyecto personal · 2026",
-    title: "Alertas de riesgo para los bancos privados del Ecuador",
+    title: "Dashboard de riesgo de la banca privada del Ecuador",
     subtitle:
-      "Un pipeline de datos reproducible sobre los reportes públicos de la Superintendencia de Bancos, construido como base de un dashboard en Power BI que sigue la salud financiera de cada banco mes a mes.",
-    roleValue: "Autor único: ingeniería de datos, modelado y análisis",
-    statusValue: "Fases 0 a 3 completas: fuentes, ingesta, modelo de datos y calidad. Siguen las vistas SQL y el dashboard en Power BI.",
-    kpiBanks: "bancos privados (23 activos)",
-    kpiFiles: "archivos oficiales verificados con SHA-256",
+      "Un pipeline de datos reproducible sobre los reportes públicos de la Superintendencia de Bancos, desde la descarga hasta un dashboard de cuatro páginas en Power BI que sigue la salud de los 23 bancos privados mes a mes, de enero de 2018 a noviembre de 2026.",
+    ctaPdf: "Ver el dashboard completo (PDF)",
+    roleValue: "Autor único: ingeniería de datos, modelado en SQL, análisis y el dashboard en Power BI",
+    kpiBanks: "bancos privados",
     kpiBalances: "saldos contables en el modelo",
-    kpiRecalculated: "indicadores oficiales recalculados, 0 diferencias",
+    kpiRecalculated: "indicadores oficiales recalculados con 0 diferencias",
+    kpiTests: "pruebas automatizadas (pytest)",
     goal: {
       title: "El objetivo",
       paragraphs: [
         "Cada mes la Superintendencia de Bancos (SB) publica los estados financieros de los bancos privados del Ecuador, pero en archivos de Excel cuyo formato cambia con los años y sin una forma sencilla de seguir a un banco en el tiempo ni de compararlo con sus pares.",
-        "Este proyecto construye la base de un dashboard en Power BI que sigue, banco por banco y mes a mes, indicadores tipo CAMELS (capital, calidad de activos, eficiencia, rentabilidad y liquidez) y levanta alertas cuando un banco cruza un umbral regulatorio, como el 9 % mínimo de solvencia, o se aleja de los bancos de su mismo tamaño.",
+        "Construí toda la cadena: un pipeline que descarga y valida los datos, un modelo en PostgreSQL que recalcula cada indicador con las fórmulas oficiales del regulador y un dashboard en Power BI que compara a cada banco con su grupo de tamaño y con el sistema, y señala los segmentos donde la cartera se está deteriorando.",
+      ],
+    },
+    dashboard: {
+      title: "El dashboard",
+      lead: "Cuatro páginas, y cada gráfico lleva como título la pregunta que responde. Datos a noviembre de 2026.",
+      pages: {
+        resumen: {
+          tab: "Resumen",
+          title: "Resumen del sistema",
+          text: "Seis indicadores principales con su variación en un año, la morosidad del sistema desde 2017, quién tiene la cartera y qué tan concentrada está (índice HHI).",
+        },
+        calidad: {
+          tab: "Cartera",
+          title: "Calidad de cartera",
+          text: "La morosidad por tamaño de banco, por segmento y por banco, y una tabla de alertas con los segmentos cuya morosidad subió tres meses seguidos.",
+        },
+        rentabilidad: {
+          tab: "Rentabilidad",
+          title: "Rentabilidad y solvencia",
+          text: "El ranking de ROE, el ROE y el ROA del sistema en gráficos separados (sus escalas son distintas), la solvencia de cada banco frente al 9 % exigido y los bancos que repiten en el top 3.",
+        },
+        comparador: {
+          tab: "Comparador",
+          title: "Comparador de bancos",
+          text: "Eliges un banco y un indicador y lo ves frente a su grupo de tamaño y a todo el sistema. Un banco a la vez, para que la línea azul siempre signifique lo mismo.",
+        },
+      },
+      design:
+        "Reglas de diseño: un solo eje Y por gráfico, nunca doble eje, como máximo tres series de color más el gris del sistema, y sin filas de totales en tablas de ratios (una columna de porcentajes no se suma).",
+      imgAlt: "Página del dashboard en Power BI:",
+      zoom: "Abrir en tamaño completo",
+    },
+    findings: {
+      title: "Qué muestran los datos",
+      lead: "Cinco hallazgos, con datos a noviembre de 2026.",
+      items: [
+        {
+          value: "1,3–1,9×",
+          text: "La morosidad de los bancos pequeños frente a la de los grandes, en cada cierre de año desde 2018 (noviembre de 2026: 4,14 % frente a 2,98 %). Los medianos estuvieron por debajo de los grandes en todos los cierres.",
+        },
+        {
+          value: "62,0 % → 65,3 %",
+          text: "La cuota de cartera de los cuatro bancos más grandes desde diciembre de 2018. La banca se concentra: el HHI subió de 1.328 a 1.397 en cartera y de 1.377 a 1.514 en depósitos. Guayaquil fue el que más ganó: +3,5 puntos.",
+        },
+        {
+          value: "2,98 %",
+          text: "La morosidad del sistema, 0,22 puntos menos que hace un año. Su máximo fue 4,07 % en septiembre de 2020 y su mínimo, 2,14 % en diciembre de 2021. La causa del pico no está verificada en este proyecto, así que no se la atribuyo a nada.",
+        },
+        {
+          value: "80 de 119",
+          text: "Meses en los que Citibank estuvo entre los tres bancos con mayor ROE. Un banco con poco patrimonio distorsiona el ranking: el ROE de Amibank llegó a −5.762 % antes de su liquidación en 2025.",
+        },
+        {
+          value: "8 bancos",
+          text: "Con al menos un segmento cuya morosidad subió tres meses seguidos (11 alertas). Solo en Austro subió la morosidad total (4,21 %), arrastrada por consumo. Sin el tamaño de la cartera, un ranking por segmento engaña: el 100 % de morosidad inmobiliaria de Solidario corresponde a una cartera de 39 USD.",
+        },
       ],
     },
     sources: {
@@ -640,51 +735,42 @@ export const es: Translation = {
       items: [
         "Boletín financiero mensual: un ZIP por mes desde 2017, con nombres de archivo que cambian varias veces en el periodo.",
         "Series mensuales por banco: toda la historia desde 2003, homologada al catálogo de cuentas vigente. Es la única fuente descargable con la solvencia.",
-        "Reporte de patrimonio técnico: protegido con CAPTCHA, así que se registra a mano, con su hash.",
+        "Reporte de patrimonio técnico: protegido con CAPTCHA, así que se descarga a mano y se registra con su hash.",
         "Nota Técnica 8: las fórmulas oficiales de cada indicador, con sus códigos de cuenta.",
       ],
       ingest:
-        "La lista de archivos del portal no está en su HTML: la carga un plugin de SharePoint con JavaScript. El script de ingesta reproduce esas mismas peticiones, descarga cada archivo de forma atómica, guarda su huella SHA-256 en un manifiesto y no vuelve a bajar lo que no cambió.",
+        "La lista de archivos del portal no está en su HTML: la carga un plugin de SharePoint con JavaScript. El script de ingesta reproduce esas mismas peticiones, descarga cada archivo sin modificarlo, guarda su huella SHA-256 en un manifiesto y no vuelve a bajar lo que no cambió.",
     },
     architecture: {
       title: "Arquitectura",
-      lead: "PostgreSQL 18 en Docker, con Python solo como orquestador. Cada valor se puede rastrear hasta el archivo, la hoja, la fila y la columna de donde salió.",
+      lead: "PostgreSQL 18 en Docker, con Python solo como orquestador: staging, un modelo en estrella, un esquema de calidad y 10 vistas analíticas que Power BI lee con un usuario de solo lectura.",
       decisions: [
         "De formato ancho a largo: los Excel traen una columna por mes (287 en total); en formato largo se pueden filtrar y agregar por fecha en SQL.",
         "Toda la transformación corre en una sola transacción: o se reconstruye el modelo completo, o no cambia nada.",
-        "Las equivalencias de nombres de bancos e indicadores son datos (CSV), no código: si la SB cambia un nombre, se edita una fila.",
-        "Pruebas automáticas con pytest y SQL: la ingesta contra un portal simulado, las restricciones del modelo y la transformación con datos sintéticos.",
+        "El ratio de un grupo es siempre la suma de numeradores sobre la suma de denominadores, con las fórmulas de la Nota Técnica 8, nunca un promedio de ratios.",
+        "El modelo de Power BI y sus medidas DAX se construyen por script y se guardan como proyecto PBIP, así el informe vive en git como el resto del código.",
       ],
     },
     quality: {
-      title: "Calidad de datos",
-      lead: "Más de 20 reglas y controles quedan registrados en un esquema propio, cada uno con la decisión tomada. Los hallazgos más reveladores:",
+      title: "Cómo comprobé los números",
+      lead: "Cada cifra del dashboard se puede rastrear hasta los archivos del regulador, y se comprobó desde los saldos contables hasta el informe final:",
       findings: [
         "Los 24.858 indicadores oficiales, recalculados desde los saldos con las fórmulas de la Nota Técnica 8, coinciden con los publicados. Eso valida a la vez las fórmulas, las 281 cuentas y la conversión de unidades.",
-        "La suma de los bancos cuadra al centavo con el total del sistema en 177.816 de 177.972 casos. Rastreé las 156 diferencias: son correcciones que los bancos enviaron después de publicado el boletín.",
-        "Encontré un error en el boletín oficial de abril de 2025: en la fila de liquidez, los valores están corridos una columna desde Amibank. La serie del banco tiene los correctos.",
-        "La SB publica 0 % de morosidad en carteras que un banco no tiene. Sin limpiarlos, Citibank encabezaría un ranking de “menor morosidad de microcrédito” sin haber prestado un dólar. Se eliminaron 8.667 de esos ceros.",
-        "El indicador de un grupo no es el promedio de los indicadores de sus bancos: es la suma de numeradores sobre la suma de denominadores, con la composición de cada mes.",
+        "La suma de los bancos cuadra al centavo con el total del sistema en 177.816 de 177.972 cuenta-mes. Las diferencias caen en 11 meses con reexpresiones de la SB, todas explicadas.",
+        "Cada regla de calidad tiene su decisión registrada en la base: 9 se resuelven eliminando el dato y 13 dejándolo, ninguna imputando. Por ejemplo, se eliminaron 8.667 indicadores que la SB publica como 0 % cuando no hay cartera que medir: si se quedaban, Citibank encabezaría un ranking de “menor morosidad en microcrédito” sin haber prestado un dólar.",
+        "Encontré un error en el boletín oficial de abril de 2025: en la fila de liquidez, los valores están corridos una columna desde Amibank. La serie por banco tiene los correctos.",
+        "Un script ejecuta 18 consultas DAX contra el modelo de Power BI y las compara con las vistas SQL: coinciden las 18. Por ejemplo, la morosidad conjunta de Pichincha y Produbanco es 3,23 %; un promedio simple daría, mal, 3,14 %.",
+        "89 pruebas automatizadas (pytest) con datos sintéticos, dentro de transacciones que se deshacen, para no tocar nunca la base real.",
       ],
-    },
-    roadmap: {
-      title: "Hoja de ruta",
-      phases: {
-        sources: { title: "Fase 0 · Fuentes", text: "Qué publica la SB, cómo se descarga y qué cambia entre épocas." },
-        ingest: { title: "Fase 1 · Ingesta", text: "Descarga automática con manifiesto y hash." },
-        model: { title: "Fase 2 · Modelo de datos", text: "PostgreSQL en Docker: staging y modelo en estrella." },
-        quality: { title: "Fase 3 · Transformación y calidad", text: "Reglas, controles y validación contra los indicadores oficiales." },
-        views: { title: "Fase 4 · Vistas SQL", text: "Indicadores tipo CAMELS por banco y por grupo de tamaño, listos para el tablero." },
-        powerbi: { title: "Fase 5 · Dashboard en Power BI", text: "Semáforo de alertas por banco, evolución en el tiempo y comparación con sus pares." },
-      },
-      status: { done: "Completa", next: "Siguiente", planned: "Pendiente" },
     },
     limits: {
       title: "Limitaciones",
       bullets: [
-        "La solvencia no se puede recalcular desde el balance: necesita los activos ponderados por riesgo, que la SB no publica por cuenta.",
-        "Algunas diferencias con publicaciones oficiales no tienen una explicación verificable; quedan registradas con sus valores en vez de forzarlas a cuadrar.",
-        "El reporte de patrimonio técnico se descarga a mano por su CAPTCHA.",
+        "La solvencia no se puede calcular por grupo de tamaño: necesita patrimonio técnico y activos ponderados por riesgo, que no están en las series. Se muestra por banco y del sistema.",
+        "El ROE y el ROA por grupo no se calculan: la SB los arma con la composición de cada mes y en 21–22 meses por grupo no se pudieron reproducir.",
+        "Quedan algunas diferencias sin explicar contra los boletines; están registradas con sus valores en vez de forzarlas a cuadrar.",
+        "Las alertas dependen de una regla de negocio fijada por mí: tres alzas seguidas de al menos 0,01 puntos.",
+        "Cada corrida reconstruye todo (unos 6 minutos) y el dashboard funciona en local contra PostgreSQL; no está publicado en el servicio de Power BI.",
       ],
     },
   },

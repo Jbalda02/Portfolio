@@ -1,22 +1,32 @@
 import CaseHeader, { ToolChips } from "../Components/caseStudy/CaseHeader";
 import CaseSection from "../Components/caseStudy/CaseSection";
 import CaseFooter from "../Components/caseStudy/CaseFooter";
+import DashboardGallery from "../Components/DashboardGallery";
 import PipelineDiagram from "../Components/PipelineDiagram";
-import { Check, GitHubMark } from "../Components/icons";
-import { buttonSecondary } from "../Components/ui";
+import { ArrowUpRight, GitHubMark } from "../Components/icons";
+import { buttonPrimary, buttonSecondary } from "../Components/ui";
 import { useDocumentTitle } from "../hooks/useDocumentTitle";
 import { useLanguage } from "../i18n/context";
 import { formatNumber } from "../utils/format";
-import { DASHBOARD_REPO_URL, STACK, kpis, phases, type PhaseStatus } from "../data/dashboard";
+import { DASHBOARD_PDF_URL, DASHBOARD_REPO_URL, STACK, kpis } from "../data/dashboard";
 
 const card = "rounded-2xl border border-edge bg-ink-600/60";
 const lead = "max-w-3xl text-base leading-relaxed text-mist sm:text-lg";
 
-const STATUS_STYLE: Record<PhaseStatus, { dot: string; pill: string }> = {
-  done: { dot: "bg-brand text-white", pill: "border-brand/40 bg-brand/10 text-brand-soft" },
-  next: { dot: "border border-amber-300 bg-ink-800 text-amber-200", pill: "border-amber-400/30 bg-amber-400/10 text-amber-200" },
-  planned: { dot: "border border-dashed border-dusk bg-ink-800 text-dusk", pill: "border-edge-bright text-dusk" },
-};
+function NumberedCards({ items }: { items: string[] }) {
+  return (
+    <ol className="mt-8 space-y-4">
+      {items.map((item, i) => (
+        <li key={item} className={`${card} flex gap-4 p-5 text-sm leading-relaxed text-mist sm:text-base`}>
+          <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full border border-brand/40 bg-brand/10 font-display text-xs font-semibold text-brand-soft">
+            {i + 1}
+          </span>
+          <span>{item}</span>
+        </li>
+      ))}
+    </ol>
+  );
+}
 
 function Dashboard() {
   const { lang, t } = useLanguage();
@@ -28,24 +38,28 @@ function Dashboard() {
       <CaseHeader
         backTo="/#projects"
         eyebrow={copy.eyebrow}
-        badge={t.common.inProgress}
         title={copy.title}
         subtitle={copy.subtitle}
         actions={
-          <a href={DASHBOARD_REPO_URL} target="_blank" rel="noopener noreferrer" className={buttonSecondary}>
-            <GitHubMark />
-            {t.common.viewCode}
-          </a>
+          <>
+            <a href={DASHBOARD_PDF_URL} target="_blank" rel="noopener noreferrer" className={buttonPrimary}>
+              {copy.ctaPdf}
+              <ArrowUpRight />
+            </a>
+            <a href={DASHBOARD_REPO_URL} target="_blank" rel="noopener noreferrer" className={buttonSecondary}>
+              <GitHubMark />
+              {t.common.viewCode}
+            </a>
+          </>
         }
         stats={[
           { value: formatNumber(kpis.banks, lang), label: copy.kpiBanks },
-          { value: formatNumber(kpis.files, lang), label: copy.kpiFiles },
           { value: formatNumber(kpis.balances, lang), label: copy.kpiBalances },
           { value: formatNumber(kpis.recalculated, lang), label: copy.kpiRecalculated },
+          { value: formatNumber(kpis.tests, lang), label: copy.kpiTests },
         ]}
         meta={[
           { label: t.common.roleLabel, value: copy.roleValue },
-          { label: t.common.statusLabel, value: copy.statusValue },
           { label: t.common.toolsLabel, value: <ToolChips tools={STACK} /> },
         ]}
       />
@@ -60,7 +74,29 @@ function Dashboard() {
             </div>
           </CaseSection>
 
-          <CaseSection index={2} title={copy.sources.title}>
+          <CaseSection index={2} title={copy.dashboard.title}>
+            <p className={lead}>{copy.dashboard.lead}</p>
+            <div className="mt-8">
+              <DashboardGallery />
+            </div>
+            <p className="mt-5 max-w-3xl text-sm leading-relaxed text-dusk">{copy.dashboard.design}</p>
+          </CaseSection>
+
+          <CaseSection index={3} title={copy.findings.title}>
+            <p className={lead}>{copy.findings.lead}</p>
+            <ol className="mt-8 divide-y divide-edge overflow-hidden rounded-2xl border border-edge bg-ink-600/60">
+              {copy.findings.items.map((item) => (
+                <li key={item.value} className="grid gap-2 p-5 sm:grid-cols-[200px_1fr] sm:gap-8 sm:p-6">
+                  <p className="font-display text-2xl font-bold tabular-nums tracking-tight text-chalk sm:text-3xl">
+                    {item.value}
+                  </p>
+                  <p className="text-sm leading-relaxed text-mist sm:text-base">{item.text}</p>
+                </li>
+              ))}
+            </ol>
+          </CaseSection>
+
+          <CaseSection index={4} title={copy.sources.title}>
             <ul className="grid max-w-4xl gap-4 sm:grid-cols-2">
               {copy.sources.items.map((item) => {
                 // "Name: description" → bold name, plain description.
@@ -76,10 +112,10 @@ function Dashboard() {
             <p className={`mt-8 ${lead}`}>{copy.sources.ingest}</p>
           </CaseSection>
 
-          <CaseSection index={3} title={copy.architecture.title}>
+          <CaseSection index={5} title={copy.architecture.title}>
             <p className={lead}>{copy.architecture.lead}</p>
             <div className={`mt-8 p-4 sm:p-6 ${card}`}>
-              <PipelineDiagram wide />
+              <PipelineDiagram />
             </div>
             <ul className="mt-8 grid gap-4 sm:grid-cols-2">
               {copy.architecture.decisions.map((decision) => (
@@ -91,53 +127,12 @@ function Dashboard() {
             </ul>
           </CaseSection>
 
-          <CaseSection index={4} title={copy.quality.title}>
+          <CaseSection index={6} title={copy.quality.title}>
             <p className={lead}>{copy.quality.lead}</p>
-            <ol className="mt-8 space-y-4">
-              {copy.quality.findings.map((finding, i) => (
-                <li key={finding} className={`${card} flex gap-4 p-5 text-sm leading-relaxed text-mist sm:text-base`}>
-                  <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full border border-brand/40 bg-brand/10 font-display text-xs font-semibold text-brand-soft">
-                    {i + 1}
-                  </span>
-                  <span>{finding}</span>
-                </li>
-              ))}
-            </ol>
+            <NumberedCards items={copy.quality.findings} />
           </CaseSection>
 
-          <CaseSection index={5} title={copy.roadmap.title}>
-            <ol className="relative max-w-3xl space-y-7 border-l border-edge-bright pl-8">
-              {phases.map((phase, i) => {
-                const style = STATUS_STYLE[phase.status];
-                const text = copy.roadmap.phases[phase.key];
-                return (
-                  <li key={phase.key} className="relative">
-                    <span
-                      aria-hidden="true"
-                      className={`absolute -left-[45px] top-0 flex h-6 w-6 items-center justify-center rounded-full text-[10px] font-semibold ring-4 ring-ink-800 ${style.dot}`}
-                    >
-                      {phase.status === "done" ? <Check className="h-3.5 w-3.5" /> : i}
-                    </span>
-                    <div className="flex flex-wrap items-center gap-x-3 gap-y-1.5">
-                      <h3
-                        className={`font-display text-lg font-semibold ${phase.status === "planned" ? "text-mist" : "text-chalk"}`}
-                      >
-                        {text.title}
-                      </h3>
-                      <span
-                        className={`rounded-full border px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wider ${style.pill}`}
-                      >
-                        {copy.roadmap.status[phase.status]}
-                      </span>
-                    </div>
-                    <p className="mt-1.5 text-sm leading-relaxed text-mist sm:text-base">{text.text}</p>
-                  </li>
-                );
-              })}
-            </ol>
-          </CaseSection>
-
-          <CaseSection index={6} title={copy.limits.title}>
+          <CaseSection index={7} title={copy.limits.title}>
             <ul className="max-w-3xl space-y-4">
               {copy.limits.bullets.map((bullet) => (
                 <li key={bullet} className="flex gap-3 text-sm leading-relaxed text-mist sm:text-base">
